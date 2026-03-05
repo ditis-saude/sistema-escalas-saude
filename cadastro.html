@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - SMS Guarapuava</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 h-screen flex items-center justify-center">
+
+    <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md border-t-4 border-blue-600">
+        
+        <div class="text-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">Criar Conta</h2>
+            <p class="text-gray-500 text-sm mt-1">Acesso para Coordenadores de Saúde</p>
+        </div>
+
+        <form id="form-cadastro" class="space-y-4">
+            <div>
+                <label for="nome" class="block text-sm font-medium text-gray-700">Nome Completo</label>
+                <input type="text" id="nome" placeholder="Ex: Maria Silva" 
+                    class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700">E-mail Institucional</label>
+                <input type="email" id="email" placeholder="maria@guarapuava.pr.gov.br" 
+                    class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+
+            <div>
+                <label for="senha" class="block text-sm font-medium text-gray-700">Senha</label>
+                <input type="password" id="senha" placeholder="Mínimo 6 caracteres" minlength="6"
+                    class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+
+            <div>
+                <label for="confirmar-senha" class="block text-sm font-medium text-gray-700">Confirmar Senha</label>
+                <input type="password" id="confirmar-senha" placeholder="Repita a senha" minlength="6"
+                    class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+
+            <div id="mensagem-alerta" class="hidden px-4 py-3 rounded relative text-sm text-center font-medium"></div>
+
+            <button type="submit" 
+                class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors">
+                Cadastrar
+            </button>
+        </form>
+
+        <div class="mt-4 text-center">
+            <a href="login.html" class="text-sm text-gray-600 hover:text-blue-600">Já tem uma conta? Faça Login aqui.</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('form-cadastro').addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const senha = document.getElementById('senha').value;
+            const confirmarSenha = document.getElementById('confirmar-senha').value;
+            const alertaDiv = document.getElementById('mensagem-alerta');
+            const btnSubmit = event.target.querySelector('button[type="submit"]');
+
+            // Validação simples
+            if (senha !== confirmarSenha) {
+                mostrarAlerta('As senhas não coincidem.', 'bg-red-100 text-red-700 border-red-400');
+                return;
+            }
+
+            btnSubmit.innerText = 'Salvando...';
+            btnSubmit.disabled = true;
+
+            try {
+                const response = await fetch('http://127.0.0.1:3000/api/cadastro', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nome, email, senha })
+                });
+                
+                const data = await response.json();
+
+                if (response.ok) {
+                    mostrarAlerta('Cadastro realizado com sucesso! Redirecionando...', 'bg-green-100 text-green-700 border-green-400');
+                    setTimeout(() => { window.location.href = 'login.html'; }, 2000);
+                } else {
+                    mostrarAlerta(data.erro || 'Erro ao cadastrar.', 'bg-red-100 text-red-700 border-red-400');
+                    btnSubmit.innerText = 'Cadastrar';
+                    btnSubmit.disabled = false;
+                }
+            } catch (error) {
+                mostrarAlerta('Erro ao conectar ao servidor.', 'bg-red-100 text-red-700 border-red-400');
+                btnSubmit.innerText = 'Cadastrar';
+                btnSubmit.disabled = false;
+            }
+        });
+
+        function mostrarAlerta(mensagem, classes) {
+            const alertaDiv = document.getElementById('mensagem-alerta');
+            alertaDiv.className = `px-4 py-3 rounded relative text-sm text-center font-medium border mt-4 ${classes}`;
+            alertaDiv.innerText = mensagem;
+            alertaDiv.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
