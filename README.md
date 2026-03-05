@@ -17,7 +17,3 @@ Desenvolvimento de um Produto Mínimo Viável (MVP) de um sistema web Full-Stack
 * **Interface Dinâmica e UI/UX:** Formulários alimentados diretamente pelo banco de dados (selects dinâmicos de médicos e unidades) e design moderno utilizando efeito *Glassmorphism*.
 * **Relatórios Financeiros Automatizados:** Cálculo automático no servidor via SQL das horas totais trabalhadas por cada profissional no mês vigente, servindo como base para a folha de pagamento.
 * **Geração de Documentos Oficiais:** Funcionalidade de impressão (PDF) otimizada com CSS (`print:hidden`), gerando um documento limpo, com cabeçalho oficial e data de emissão.
-
----
-*Projeto desenvolvido para fins de estudo e composição de portfólio Full-Stack.*
-
