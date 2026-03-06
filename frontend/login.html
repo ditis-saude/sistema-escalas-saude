@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SMS Guarapuava</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Fundo com imagem e sobreposição escura para destacar o login */
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="h-screen flex items-center justify-center font-sans">
+
+    <div class="bg-white/80 backdrop-blur-md p-8 rounded-2xl shadow-2xl w-full max-w-md border border-white/50">
+        
+        <div class="text-center mb-8">
+            <div class="bg-green-600 text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg border-4 border-white">
+                <i class="fas fa-notes-medical text-4xl"></i>
+            </div>
+            <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">SMS Guarapuava</h2>
+            <p class="text-green-700 font-medium text-sm mt-1">Gestão Inteligente de Escalas</p>
+        </div>
+
+        <form id="form-login" class="space-y-5">
+            <div>
+                <label for="email" class="block text-sm font-semibold text-gray-700">E-mail Institucional</label>
+                <div class="relative mt-1">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-envelope text-gray-400"></i>
+                    </div>
+                    <input type="email" id="email" placeholder="email@guarapuava.pr.gov.br" 
+                        class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 bg-white/90 transition" required>
+                </div>
+            </div>
+
+            <div>
+                <label for="senha" class="block text-sm font-semibold text-gray-700">Senha</label>
+                <div class="relative mt-1">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-lock text-gray-400"></i>
+                    </div>
+                    <input type="password" id="senha" placeholder="••••••••" 
+                        class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 bg-white/90 transition" required>
+                </div>
+            </div>
+
+            <div id="mensagem-erro" class="hidden bg-red-100/90 border-l-4 border-red-500 text-red-700 p-3 rounded text-sm font-medium">
+                <span>E-mail ou senha incorretos.</span>
+            </div>
+
+            <button type="submit" 
+                class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-md text-sm font-bold text-white bg-green-600 hover:bg-green-700 focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-all transform hover:-translate-y-0.5">
+                Acessar Sistema
+            </button>
+        </form>
+
+        <div class="mt-6 text-center">
+            <a href="cadastro.html" class="text-sm font-medium text-gray-600 hover:text-green-700 transition">Não tem conta? Solicite acesso à TI</a>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

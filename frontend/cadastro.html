@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - SMS Guarapuava</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 h-screen flex items-center justify-center">
+
+    <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md border-t-4 border-blue-600">
+        
+        <div class="text-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">Criar Conta</h2>
+            <p class="text-gray-500 text-sm mt-1">Acesso para Coordenadores de Saúde</p>
+        </div>
+
+        <form id="form-cadastro" class="space-y-4">
+            <div>
+                <label for="nome" class="block text-sm font-medium text-gray-700">Nome Completo</label>
+                <input type="text" id="nome" placeholder="Ex: Maria Silva" 
+                    class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700">E-mail Institucional</label>
+                <input type="email" id="email" placeholder="maria@guarapuava.pr.gov.br" 
+                    class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+
+            <div>
+                <label for="senha" class="block text-sm font-medium text-gray-700">Senha</label>
+                <input type="password" id="senha" placeholder="Mínimo 6 caracteres" minlength="6"
+                    class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+
+            <div>
+                <label for="confirmar-senha" class="block text-sm font-medium text-gray-700">Confirmar Senha</label>
+                <input type="password" id="confirmar-senha" placeholder="Repita a senha" minlength="6"
+                    class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+
+            <div id="mensagem-alerta" class="hidden px-4 py-3 rounded relative text-sm text-center font-medium"></div>
+
+            <button type="submit" 
+                class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors">
+                Cadastrar
+            </button>
+        </form>
+
+        <div class="mt-4 text-center">
+            <a href="login.html" class="text-sm text-gray-600 hover:text-blue-600">Já tem uma conta? Faça Login aqui.</a>
+        </div>
+    </div>
+
+   <script src="js/config.js"></script>
+</body>
+</html>
