@@ -9,7 +9,7 @@ document.getElementById('form-login').addEventListener('submit', async function(
             btnSubmit.disabled = true;
 
             try {
-                const response = await fetch('http://127.0.0.1:3000/api/login', {
+                const response = await fetch('http://10.0.50.98/api/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email, senha })

@@ -210,7 +210,7 @@
             }
 
             try {
-                const resposta = await fetch('http://127.0.0.1:3000/api/escalas', {
+                const resposta = await fetch('http://10.0.50.98/api/escalas', {
                     method: 'POST',
                     headers: { 
                         'Content-Type': 'application/json',
@@ -250,7 +250,7 @@
         }
 
             try {
-                const resposta = await fetch('http://127.0.0.1:3000/api/escalas', {
+                const resposta = await fetch('http://10.0.50.98/api/escalas', {
                     method: 'POST',
                     headers: { 
                         'Content-Type': 'application/json',
@@ -277,7 +277,7 @@
         async function carregarFiltrosModal() {
             try {
                 // Busca Profissionais
-                const resProf = await fetch('http://127.0.0.1:3000/api/profissionais', {
+                const resProf = await fetch('http://10.0.50.98/api/profissionais', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const profissionais = await resProf.json();
@@ -289,7 +289,7 @@
                 });
 
                 // Busca Unidades
-                const resUnidades = await fetch('http://127.0.0.1:3000/api/unidades', {
+                const resUnidades = await fetch('http://10.0.50.98/api/unidades', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const unidades = await resUnidades.json();
@@ -313,7 +313,7 @@
             if (!confirmacao) return; // Se o usuário clicar em 'Cancelar', não faz nada
 
             try {
-                const resposta = await fetch(`http://127.0.0.1:3000/api/escalas/${id}`, {
+                const resposta = await fetch(`http://10.0.50.98/api/escalas/${id}`, {
                     method: 'DELETE',
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
